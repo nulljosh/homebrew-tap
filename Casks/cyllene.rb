@@ -1,6 +1,6 @@
 cask "cyllene" do
-  version "10.9.1"
-  sha256 "046bcb95c395e8b8bd9cda3a2ac9a6b6d4fae963d0c08bd0eeca464581ecfec4"
+  version "10.10.0"
+  sha256 "b82efac29b82a710d365da0a8eae00974dacde9d651255abbb25950e3272915f"
 
   url "https://github.com/nulljosh/cyllene/releases/download/v#{version}/Cyllene.dmg"
   name "Cyllene"
