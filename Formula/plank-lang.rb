@@ -1,8 +1,8 @@
 class PlankLang < Formula
   desc "Compiled language you can read in an evening: one Python file on LLVM"
   homepage "https://plank.heyitsmejosh.com"
-  url "https://github.com/nulljosh/plank/archive/refs/tags/v4.14.0.tar.gz"
-  sha256 "ff72d7adb59baad5790f40a0c0a2504da8063dd6c7f37268d42e6f259ca81895"
+  url "https://github.com/nulljosh/plank/archive/refs/tags/v4.15.0.tar.gz"
+  sha256 "6644d0e344b52ff5b5bb0b34559e664caf9480b1ce3af92e4ba867beccc02255"
   license "MIT"
 
   depends_on "uv"
