@@ -1,16 +1,20 @@
 class PlankLang < Formula
-  desc "Compiled language you can read in an evening: one Python file on LLVM"
-  homepage "https://plank.heyitsmejosh.com"
-  url "https://github.com/nulljosh/plank/archive/refs/tags/v4.16.0.tar.gz"
-  sha256 "b562275c451492deb88bc8e46bcea8f15953aee1725a7abc991e909a9a64ecee"
+  desc "Small compiled language, written in itself"
+  homepage "https://plank.jaybulb.com"
+  url "https://github.com/nulljosh/plank/releases/download/v5.0.0/plank-5.0.0.tar.gz"
+  sha256 "57ff220400b63104743cb39f463fd87e7103958ac05f8eec00565ef9390df5b6"
   license "MIT"
 
-  depends_on "uv"
+  # clang builds Plank, and Plank uses it to build your programs; macOS has it already
+  on_linux do
+    depends_on "llvm"
+  end
 
   conflicts_with "plank", because: "both install a plank binary; this one is the language"
 
   def install
-    bin.install "plank.py" => "plank"
+    system "make"
+    bin.install "plank"
   end
 
   test do
