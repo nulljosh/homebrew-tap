@@ -1,8 +1,8 @@
 class PlankLang < Formula
   desc "Small compiled language, written in itself"
   homepage "https://plank.jaybulb.com"
-  url "https://github.com/nulljosh/plank/releases/download/v14.0.0/plank-14.0.0.tar.gz"
-  sha256 "251784b8c1b6f1e22aa8867b0cb54ce5a9c0f21b8b11ce5b394a24f52168e83c"
+  url "https://github.com/nulljosh/plank/releases/download/v16.0.0/plank-16.0.0.tar.gz"
+  sha256 "b112a121edca9b77a8530edd6383926c65cc6b87d054ff8dfcd77cb69ed6cea7"
   license "MIT"
 
   # clang builds Plank, and Plank uses it to build your programs; macOS has it already
