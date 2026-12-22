@@ -1,0 +1,24 @@
+name: pith
+# Installs the pith formula from this tap on a clean Mac and Linux and runs its test, then the app on the Mac.
+on:
+  push:
+    paths: ['Formula/pith.rb', 'Casks/pith-app.rb', '.github/workflows/pith.yml']
+  workflow_dispatch:
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew tap nulljosh/tap
+      - run: brew install --build-from-source --verbose nulljosh/tap/pith
+      - run: brew test nulljosh/tap/pith
+      - if: runner.os == 'macOS'
+        run: |
+          brew install --cask nulljosh/tap/pith-app
+          spctl -a -vv -t exec /Applications/Pith.app
