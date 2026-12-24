@@ -1,0 +1,24 @@
+name: turing
+# Installs Samantha from this tap on a clean Mac and Linux and runs her test.
+on:
+  push:
+    paths: ['Formula/turing.rb', '.github/workflows/turing.yml']
+  workflow_dispatch:
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew tap nulljosh/tap
+      - run: brew install --build-from-source --verbose nulljosh/tap/turing
+      - run: brew test nulljosh/tap/turing
+      # her small model really opens and picks a tool, no rules in front
+      - run: |
+          cd "$(brew --prefix)/opt/turing/libexec"
+          ./.venv/bin/python -c "import sys; sys.path.insert(0,'app'); import tools_agent as t; got=t.pick('newest stuff in my downloads folder'); print(got, t._hands_backend); sys.exit(0 if t._hands else 1)"
