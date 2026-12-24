@@ -8,10 +8,10 @@ class Turing < Formula
 
   depends_on "python@3.12"
 
-  # the small model that picks a tool
+  # the model that picks a tool (the 1.5B, 861 MB; Homebrew's own computers all have the 4 GB it wants)
   resource "model" do
-    url "https://github.com/nulljosh/turing/releases/download/portable/samantha-hands.gguf"
-    sha256 "73b6de06ab5c491656c6eae0aa9fa135e1f93c4d45dbc435aa9e6210d3e64f07"
+    url "https://github.com/nulljosh/turing/releases/download/portable/samantha-hands-1.5b.gguf"
+    sha256 "ba9cb9300202e8b58c00ab021b4dd99bf067b001f966fd0040c651f1d621b15b"
   end
 
   def install
