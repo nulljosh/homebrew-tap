@@ -22,10 +22,10 @@ class Turing < Formula
   end
 
   # after the install, so Homebrew leaves the ready-made libraries inside it alone
-  def post_install
-    system Formula["python@3.12"].opt_bin/"python3.12", "-m", "venv", libexec/".venv"
-    system libexec/".venv/bin/python", "-m", "pip", "install", "--quiet", "--prefer-binary", "llama-cpp-python",
-           "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cpu"
+  post_install_steps do
+    run "opt/python@3.12/bin/python3.12", args: ["-m", "venv", "{{libexec}}/.venv"], base: :homebrew_prefix
+    run ".venv/bin/python", args: ["-m", "pip", "install", "--quiet", "--prefer-binary", "llama-cpp-python",
+                                   "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cpu"], base: :libexec
   end
 
   def caveats
