@@ -1,8 +1,8 @@
 class Turing < Formula
   desc "Samantha, a small AI that lives on your computer and asks first"
   homepage "https://turing.jaybulb.com"
-  url "https://github.com/nulljosh/turing/archive/refs/tags/v10.29.0.tar.gz"
-  sha256 "22525158e1466f9dc3dca0d394337aced0ec4cace47a2ca6b02df072cc1d4a78"
+  url "https://github.com/nulljosh/turing/archive/refs/tags/v10.32.0.tar.gz"
+  sha256 "6bef1b94297f6f207efaaa10ace6582d5dd83de79be08f5b9e446b8c6e87c5db"
   license "Apache-2.0"
   head "https://github.com/nulljosh/turing.git", branch: "main"
 
