@@ -1,8 +1,8 @@
 class Pith < Formula
   desc "Lossless compressor that works from the middle outward"
   homepage "https://pith.jaybulb.com"
-  url "https://github.com/nulljosh/pith/archive/refs/tags/v13.0.0.tar.gz"
-  sha256 "db00594f4bda4348e6249b7772098a51dadc68441f6b40c3c73d64eaff7b2634"
+  url "https://github.com/nulljosh/pith/archive/refs/tags/v14.0.0.tar.gz"
+  sha256 "f56733206ae30d240f346c2f09e04bbf0254529f15716a7de00519a490c325fc"
   license "Apache-2.0"
   head "https://github.com/nulljosh/pith.git", branch: "main"
 
