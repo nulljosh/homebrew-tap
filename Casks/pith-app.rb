@@ -1,6 +1,6 @@
 cask "pith-app" do
-  version "11.2.0"
-  sha256 "2c34021fa654158c875cb6ec9c0d7600edbac6e877c8e3ea0af9a3fa62bcd997"
+  version "12.0.0"
+  sha256 "8340dd1fff5faa882b1d705c8b50fb8e36f182d6a346c3a928e37500bf53db13"
 
   url "https://github.com/nulljosh/pith/releases/download/v#{version}/Pith-mac.zip"
   name "Pith"
